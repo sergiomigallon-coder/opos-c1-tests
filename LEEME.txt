@@ -39,3 +39,12 @@ IndexedDB permanece normalmente aunque se actualicen los archivos de la web. Sin
 
 CONTENIDO
 151/21 (2021): 90 preguntas; 7/22 (2022): 90; 8/22 (2022): 56; 12/23 (2023): 90; 27/24 (2024): 90; 64/25 (2025): 110. Total: 526.
+
+
+ACTUALIZACIÓN DE RECUPERACIÓN (v7)
+Esta versión corrige la migración: si encuentra una base IndexedDB vacía pero aún existen datos antiguos de Opos C1 en localStorage, recupera estadísticas, historial y explicaciones automáticamente. No borra localStorage. Mantén la misma dirección de GitHub Pages y el mismo navegador.
+
+
+CAMBIOS DE PRESENTACIÓN Y COPIA (versión corregida)
+- Las cuatro respuestas A, B, C y D se muestran siempre en una sola columna vertical, también en tabletas y ordenadores.
+- El botón «Copiar pregunta» copia el enunciado y las cuatro opciones A, B, C y D, cada una en una línea separada.
