@@ -1,0 +1,41 @@
+OPOS C1 · Administrativo GVA · Versión 6
+
+NOVEDADES DE ESTA VERSIÓN
+- Los datos pasan a IndexedDB, una base de datos propia del navegador y separada de los archivos que se publican en GitHub Pages.
+- Al abrir por primera vez esta versión, migra automáticamente las estadísticas e explicaciones de las versiones anteriores guardadas en localStorage.
+- Las actualizaciones de archivos y de caché no borran esa base de datos.
+- Se mantiene la exportación y restauración de copias completas.
+- El test en orden prioriza las preguntas que nunca se han mostrado de esa convocatoria. Cuando ya no quedan preguntas nuevas, comienza otra vuelta desde la primera pregunta.
+- El contador de veces mostrada se registra cuando la pregunta aparece realmente en pantalla, no al crear el test.
+- Cada convocatoria lleva su propio seguimiento. El modo aleatorio y el repaso de falladas siguen disponibles.
+- Diseño de pregunta más ancho en pantallas grandes, sin reducir el tamaño de letra. En pantallas amplias las opciones se muestran en dos columnas.
+- Botón «Analizar con ChatGPT»: copia el enunciado, las cuatro opciones, la respuesta oficial y tu respuesta elegida, y abre ChatGPT. Debes pegar el texto y enviarlo tú.
+
+PUBLICAR EN GITHUB PAGES
+1. Antes de actualizar, abre la versión actual y pulsa «Crear copia completa». Guarda el JSON descargado fuera del móvil/ordenador. Es una precaución adicional.
+2. Entra en tu repositorio de GitHub donde está publicada la versión anterior.
+3. Descomprime este ZIP en tu ordenador.
+4. En el repositorio, entra en la carpeta raíz (root). Sustituye los archivos antiguos por los nuevos: app.js, index.html, styles.css, sw.js, questions.json, manifest.json, icon.svg, icon-192.png, icon-512.png y LEEME.txt. No subas el ZIP como un único archivo.
+5. Pulsa Commit changes para guardar los cambios.
+6. En Settings > Pages comprueba que la publicación sigue configurada desde la rama main y la carpeta /(root).
+7. Espera a que GitHub Pages termine de publicar. Abre la misma dirección web que utilizabas antes. No cambies el nombre del repositorio ni el dominio si quieres que el navegador encuentre los datos existentes.
+
+ACTUALIZAR EN ANDROID
+1. Conecta el móvil a internet y abre la aplicación instalada o su URL en Chrome.
+2. Cierra completamente la aplicación y vuelve a abrirla. Si aún aparece la versión anterior, abre la URL en Chrome, recarga la página y espera unos segundos a que se actualice la caché.
+3. Los datos se mantienen en IndexedDB; no es necesario desinstalar la aplicación. No borres los datos del sitio ni los datos de Chrome.
+4. Comprueba en la pantalla inicial que aparecen tus estadísticas y que siguen disponibles tus explicaciones.
+
+ORDEN DE LAS PREGUNTAS
+En «En orden de examen», la aplicación selecciona primero las preguntas de esa convocatoria que nunca se han mostrado, en el orden original. Si, por ejemplo, ya se han mostrado las preguntas 1, 3 y 5, primero aparecerán la 2 y la 4. Cuando todas se hayan mostrado al menos una vez, comienza una nueva vuelta desde la pregunta 1. Si un test atraviesa el final de una vuelta, puede continuar por el principio en la vuelta siguiente. Cada convocatoria se controla por separado.
+
+CHATGPT
+El botón no envía automáticamente datos ni realiza un análisis por sí mismo. Copia un prompt completo y abre https://chatgpt.com/. Pega el texto en el chat y envíalo. La respuesta oficial incluida es la que figura en el banco de preguntas de la aplicación.
+
+COPIAS DE SEGURIDAD Y LÍMITES
+Pulsa «Crear copia completa» para descargar un JSON con estadísticas, respuestas, historial y explicaciones. Guarda el archivo en otro lugar. Para recuperarlo, pulsa «Restaurar copia» y selecciónalo. La restauración sustituye los datos actuales; antes se conserva una copia automática local.
+
+IndexedDB permanece normalmente aunque se actualicen los archivos de la web. Sin embargo, los datos pertenecen al navegador y al origen web (dominio) concreto: no se sincronizan automáticamente entre móvil y tableta ni pasan a otro dominio. Si cambias de dispositivo, navegador, dominio o borras los datos del sitio, utiliza la copia JSON. El navegador puede gestionar el almacenamiento; cuando está disponible, la app solicita que sea persistente, pero no puede garantizarlo en todos los dispositivos.
+
+CONTENIDO
+151/21 (2021): 90 preguntas; 7/22 (2022): 90; 8/22 (2022): 56; 12/23 (2023): 90; 27/24 (2024): 90; 64/25 (2025): 110. Total: 526.
