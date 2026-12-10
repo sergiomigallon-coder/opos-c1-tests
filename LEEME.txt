@@ -48,3 +48,14 @@ Esta versión corrige la migración: si encuentra una base IndexedDB vacía pero
 CAMBIOS DE PRESENTACIÓN Y COPIA (versión corregida)
 - Las cuatro respuestas A, B, C y D se muestran siempre en una sola columna vertical, también en tabletas y ordenadores.
 - El botón «Copiar pregunta» copia el enunciado y las cuatro opciones A, B, C y D, cada una en una línea separada.
+
+
+VERSION 8 — GESTIÓN DE FALLOS PENDIENTES
+
+- Se separan los fallos históricos de las preguntas que siguen pendientes de corregir.
+- Cuando una pregunta pendiente se responde correctamente, sale de la lista de repaso; sus fallos históricos no se borran.
+- Una respuesta incorrecta en cualquier test vuelve a añadir la pregunta a la lista de pendientes.
+- El repaso puede incluir todas las convocatorias o solo la convocatoria seleccionada.
+- El orden del repaso puede ser aleatorio (predeterminado) o por número de pregunta.
+- La migración inicial conserva las estadísticas y el historial existentes. Para preguntas antiguas, el estado pendiente se deduce de la última respuesta registrada; si la última fue correcta, se considera resuelta.
+- La información continúa en IndexedDB y no se borra al actualizar los archivos de GitHub Pages. Se recomienda exportar una copia completa antes de sustituir los archivos.
