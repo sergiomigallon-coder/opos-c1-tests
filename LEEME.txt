@@ -59,3 +59,7 @@ VERSION 8 — GESTIÓN DE FALLOS PENDIENTES
 - El orden del repaso puede ser aleatorio (predeterminado) o por número de pregunta.
 - La migración inicial conserva las estadísticas y el historial existentes. Para preguntas antiguas, el estado pendiente se deduce de la última respuesta registrada; si la última fue correcta, se considera resuelta.
 - La información continúa en IndexedDB y no se borra al actualizar los archivos de GitHub Pages. Se recomienda exportar una copia completa antes de sustituir los archivos.
+
+
+CORRECCIÓN DE CONTEO Y ORDEN (versión 9)
+En el modo «En orden de examen», la prioridad se calcula ahora por preguntas que nunca se han contestado (answered=0), no por preguntas que nunca se han mostrado. Así, si una pregunta se mostró en un test abandonado sin responder, seguirá apareciendo entre las pendientes y no quedará relegada. Cuando todas tengan al menos una respuesta, el orden vuelve a empezar por la primera pregunta. Las estadísticas históricas y las respuestas guardadas se mantienen en IndexedDB; esta actualización no borra ni reinicia la base de datos.
