@@ -63,3 +63,17 @@ VERSION 8 — GESTIÓN DE FALLOS PENDIENTES
 
 CORRECCIÓN DE CONTEO Y ORDEN (versión 9)
 En el modo «En orden de examen», la prioridad se calcula ahora por preguntas que nunca se han contestado (answered=0), no por preguntas que nunca se han mostrado. Así, si una pregunta se mostró en un test abandonado sin responder, seguirá apareciendo entre las pendientes y no quedará relegada. Cuando todas tengan al menos una respuesta, el orden vuelve a empezar por la primera pregunta. Las estadísticas históricas y las respuestas guardadas se mantienen en IndexedDB; esta actualización no borra ni reinicia la base de datos.
+
+
+VERSION 10 — RECUPERACIÓN DE PREGUNTAS FALLADAS ALGUNA VEZ
+
+- El botón «Test de preguntas falladas» prepara tests solo con preguntas que se hayan fallado al menos una vez y que todavía no estén recuperadas.
+- Se puede elegir entre todas las convocatorias o solo la convocatoria seleccionada, y mantener el test aleatorio o por orden.
+- Las preguntas permanecen en el banco de recuperación aunque la última respuesta registrada haya sido correcta.
+- Para retirar una pregunta del banco hacen falta dos aciertos consecutivos dentro de tests de recuperación. Si se vuelve a fallar, el contador vuelve a 0/2 y la pregunta sigue pendiente.
+- Los aciertos en tests normales no cuentan para los dos aciertos de recuperación. Un fallo en cualquier test reinicia la racha.
+- La estadística histórica no se altera: sigue acumulando todas las respuestas, aciertos y fallos. Se añade una estadística independiente de recuperación, general y por convocatoria, con recuperadas, pendientes y porcentaje.
+- Al actualizar, las preguntas con fallos históricos ya guardados se incorporan automáticamente al banco de recuperación. La actualización conserva IndexedDB, explicaciones e historial.
+
+ACTUALIZACIÓN
+Antes de publicar, descarga una copia completa desde la aplicación. Sustituye en GitHub Pages los archivos de la raíz por los incluidos en este paquete, manteniendo la misma dirección web y el mismo navegador. No desinstales la aplicación ni borres los datos del sitio.

@@ -8,3 +8,6 @@ input[type=number]{width:100%;padding:13px;border:1px solid #ccd5e0;border-radiu
 @media(min-width:700px){.question-panel{padding:26px 30px}.question-panel h2{max-width:100%}.options{grid-template-columns:1fr;gap:12px}.option{height:auto}.question-heading{flex-direction:row;justify-content:space-between;align-items:flex-start;width:100%}.question-heading h2{flex:1}.question-actions{flex:0 0 auto}}
 /* Respuestas siempre en una sola columna en móviles, tabletas y ordenadores */
 .options{grid-template-columns:1fr!important}.option{height:auto!important}
+
+/* Estadística de recuperación */
+.recovery-card{margin-top:14px;padding:15px;border:1px solid #dce5ee;border-radius:12px;background:#f8fafc}.recovery-card h2{margin:0 0 12px;font-size:16px}.recovery-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.recovery-track{height:10px;background:#e4eaf0;border-radius:99px;overflow:hidden;margin:10px 0}.recovery-track>div{height:100%;background:#168052;border-radius:99px;min-width:0}.recovery-card p{margin:7px 0 0}
